@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DimovWeb — Websites that turn visitors into customers</title>
+<link rel="icon" href="dw-logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -36,8 +37,7 @@ h3{color:#fff}
 header{position:sticky;top:0;z-index:50;background:#0A0A0A;border-bottom:1px solid #2A2A2A}
 .nav{display:flex;justify-content:space-between;align-items:center;height:68px}
 .logo{font-size:21px;font-weight:800;display:flex;gap:9px;align-items:center;color:#fff}
-.mark{width:36px;height:36px;background:var(--lime);color:#0A0A0A;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.logo b{color:#fff}
+.logo-img{width:36px;height:36px;border-radius:10px;object-fit:cover;background:#0A0A0A}
 .links{display:flex;gap:26px;align-items:center}
 .links a{font-size:14px;font-weight:600;color:#fff}
 .links a:hover{color:var(--lime)}
@@ -62,6 +62,7 @@ textarea{height:auto;padding:12px;min-height:120px}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:6px;color:#fff}
 .field{margin-bottom:14px}
 .success{background:var(--lime);color:#0A0A0A;padding:12px;border-radius:12px;font-size:14px;font-weight:700;display:none;margin-top:12px}
+.error{background:#ffdddd;color:#900;padding:12px;border-radius:12px;font-size:14px;font-weight:700;display:none;margin-top:12px}
 footer{background:#000;color:#fff;padding:48px 0 90px;border-top:1px solid var(--line)}
 footer .small{color:#B8B8B8}
 footer a:hover{color:var(--lime)}
@@ -80,7 +81,7 @@ footer a:hover{color:var(--lime)}
 
 <header id="siteHeader">
   <div class="container nav">
-    <a href="#top" class="logo"><span class="mark">D</span> Dimov<b>Web</b></a>
+    <a href="#top" class="logo"><img src="dw-logo.jpg" class="logo-img" alt="DimovWeb logo"> DimovWeb</a>
     <nav class="links">
       <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
       <a href="#contact" class="btn btn-primary" style="min-height:40px;padding:8px 8px 8px 16px">Start a Project <span style="background:#0A0A0A;color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">↗</span></a>
@@ -138,7 +139,7 @@ footer a:hover{color:var(--lime)}
     <h3>How payment &amp; delivery works</h3>
     <ul class="list">
       <li><b style="color:#fff">50% upfront to start, 50% on launch.</b> Work starts after the first 50% is received.</li>
-      <li><b style="color:#fff">Payment by bank transfer / Rev&#111;lut only.</b> No 【entity-PayPal¦canonical_name=PayPal】, no Stripe, no other methods.</li>
+      <li><b style="color:#fff">Payment by bank transfer / Rev&#111;lut only.</b> No PayPal, no Stripe, no other methods.</li>
       <li><b style="color:#fff">You review a demo preview link</b> hosted by DimovWeb. You do not receive files or code at this stage.</li>
       <li><b style="color:#fff">Files, code and ownership transfer ONLY after full payment.</b> Until then the demo preview remains property of DimovWeb.</li>
       <li><b style="color:#fff">Demo preview is not for commercial use.</b> It is for review only and cannot be copied, published or used as your live site.</li>
@@ -158,29 +159,33 @@ footer a:hover{color:var(--lime)}
   <div>
     <h2>Tell me about your project</h2><p class="lead">Send your details and I'll reply with next steps and a fixed quote.</p>
     <div style="margin-top:22px;display:grid;gap:14px">
-      <div><b style="color:#fff">Email</b><p class="small">hello@dimovweb.com</p></div>
+      <div><b style="color:#fff">Email</b><p class="small">dimovwebhq@gmail.com</p></div>
       <div><b style="color:#fff">Location</b><p class="small">Sofia, Bulgaria — Working Worldwide</p></div>
       <div><b style="color:#fff">Response</b><p class="small">I aim to reply within 1 business day</p></div>
       <div><b style="color:#fff">Payment</b><p class="small">Bank transfer / Rev&#111;lut only</p></div>
     </div>
   </div>
-  <form id="contactForm" class="card" novalidate>
-    <div class="field"><label for="name">Name</label><input id="name" placeholder="Your full name"></div>
-    <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com"></div>
-    <div class="grid-2" style="gap:14px"><div class="field"><label for="budget">Budget</label><select id="budget"><option>€500–€1k</option><option>€1k–€2k</option><option>€2k+</option></select></div><div class="field"><label for="type">Project type</label><select id="type"><option>Business Website</option><option>Landing Page</option><option>E-commerce</option><option>Something else</option></select></div></div>
-    <div class="field"><label for="message">Message</label><textarea id="message" placeholder="What do you want your website to do? Who is it for? When do you need it?"></textarea></div>
+  <form id="contactForm" class="card" action="https://formsubmit.co/dimovwebhq@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New DimovWeb project inquiry">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <div class="field"><label for="name">Name *</label><input id="name" name="name" required placeholder="Your full name"></div>
+    <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
+    <div class="grid-2" style="gap:14px"><div class="field"><label for="budget">Budget</label><select id="budget" name="budget"><option>€500–€1k</option><option>€1k–€2k</option><option>€2k+</option></select></div><div class="field"><label for="type">Project type</label><select id="type" name="project_type"><option>Business Website</option><option>Landing Page</option><option>E-commerce</option><option>Something else</option></select></div></div>
+    <div class="field"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="What do you want your website to do? Who is it for? When do you need it?"></textarea></div>
     <button type="submit" class="btn btn-primary" style="width:100%;border-radius:12px">Send Message</button>
-    <div class="success" id="formSuccess">Thank you! I'll aim to reply within 1 business day.</div>
+    <div class="error" id="formError">Please fill Name, Email and Message with a valid email.</div>
+    <div class="success" id="formSuccess">Sending… you'll get a reply within 1 business day.</div>
     <p class="small" style="text-align:center;margin-top:10px">By sending, you agree: demo preview remains property of DimovWeb until full payment. Ownership transfers only after full payment. Payment by bank transfer / Rev&#111;lut only. No spam. Your details stay private.</p>
   </form>
 </div></section>
 </main>
 
 <footer><div class="container foot">
-  <div><a href="#top" class="logo" style="color:#fff"><span class="mark">D</span> Dimov<b style="color:#fff">Web</b></a><p class="small" style="margin-top:10px;max-width:280px">Fast, clean websites for businesses that want to be taken seriously online.</p></div>
+  <div><a href="#top" class="logo"><img src="dw-logo.jpg" class="logo-img" alt="DimovWeb logo"> DimovWeb</a><p class="small" style="margin-top:10px;max-width:280px">Fast, clean websites for businesses that want to be taken seriously online.</p></div>
   <div><h4 style="color:#fff">Links</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
   <div><h4 style="color:#fff">Services</h4><ul><li><a href="#pricing">Basic €180</a></li><li><a href="#pricing">Medium €350</a></li><li><a href="#pricing">Premium €650</a></li></ul></div>
-  <div><h4 style="color:#fff">Contact</h4><ul><li>hello@dimovweb.com</li><li>Sofia, Bulgaria</li><li>I aim to reply within 1 business day</li><li>Bank transfer / Rev&#111;lut only</li></ul></div>
+  <div><h4 style="color:#fff">Contact</h4><ul><li>dimovwebhq@gmail.com</li><li>Sofia, Bulgaria</li><li>I aim to reply within 1 business day</li><li>Bank transfer / Rev&#111;lut only</li></ul></div>
 </div><div class="container" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#B8B8B8"><span>© 2026 DimovWeb. All rights reserved.</span><span>Built with care in Sofia.</span></div>
 <div class="container" style="margin-top:12px;font-size:13px;color:#B8B8B8">Terms: 50% to start, 50% on launch. Payment by bank transfer / Rev&#111;lut only. Demo preview is not the final site and is not for commercial use. Ownership and files transfer only after full payment.</div>
 </footer>
@@ -211,14 +216,19 @@ document.querySelectorAll('[data-plan]').forEach(btn=>{
   });
 });
 document.getElementById('contactForm').addEventListener('submit',e=>{
-  e.preventDefault();
   const name=document.getElementById('name').value.trim();
   const email=document.getElementById('email').value.trim();
   const msg=document.getElementById('message').value.trim();
-  if(!name||!email||!msg){ alert('Please fill Name, Email and Message.'); return; }
-  const s=document.getElementById('formSuccess');
-  s.style.display='block'; s.textContent='Thank you '+name+'! I aim to reply within 1 business day.';
-  e.target.reset();
+  const err=document.getElementById('formError');
+  const ok=document.getElementById('formSuccess');
+  const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if(!name||!email||!msg||!emailOk){
+    e.preventDefault();
+    err.style.display='block'; ok.style.display='none';
+    err.textContent='Please fill Name, Email and Message with a valid email.';
+    return;
+  }
+  err.style.display='none'; ok.style.display='block';
 });
 const revealEls = document.querySelectorAll('.section .container, .card');
 revealEls.forEach(el => el.classList.add('reveal'));
