@@ -139,7 +139,7 @@ footer a:hover{color:var(--lime)}
     <h3>How payment &amp; delivery works</h3>
     <ul class="list">
       <li><b style="color:#fff">50% upfront to start, 50% on launch.</b> Work starts after the first 50% is received.</li>
-      <li><b style="color:#fff">Payment by bank transfer / Rev&#111;lut only.</b> No PayPal, no Stripe, no other methods.</li>
+      <li><b style="color:#fff">Payment by bank transfer / Rev&#111;lut only.</b> No 【entity-PayPal¦canonical_name=PayPal】, no Stripe, no other methods.</li>
       <li><b style="color:#fff">You review a demo preview link</b> hosted by DimovWeb. You do not receive files or code at this stage.</li>
       <li><b style="color:#fff">Files, code and ownership transfer ONLY after full payment.</b> Until then the demo preview remains property of DimovWeb.</li>
       <li><b style="color:#fff">Demo preview is not for commercial use.</b> It is for review only and cannot be copied, published or used as your live site.</li>
@@ -165,18 +165,18 @@ footer a:hover{color:var(--lime)}
       <div><b style="color:#fff">Payment</b><p class="small">Bank transfer / Rev&#111;lut only</p></div>
     </div>
   </div>
-  <form id="contactForm" class="card" action="https://formsubmit.co/dimovwebhq@gmail.com" method="POST">
-    <input type="hidden" name="_subject" value="New DimovWeb project inquiry">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
+  <form id="contactForm" class="card" novalidate>
+    <input type="hidden" name="access_key" value="df519993-123b-44e5-a375-39d90ec29e7d">
+    <input type="hidden" name="subject" value="New DimovWeb project inquiry">
+    <input type="hidden" name="from_name" value="DimovWeb Website">
     <div class="field"><label for="name">Name *</label><input id="name" name="name" required placeholder="Your full name"></div>
     <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required placeholder="you@company.com"></div>
     <div class="grid-2" style="gap:14px"><div class="field"><label for="budget">Budget</label><select id="budget" name="budget"><option>€500–€1k</option><option>€1k–€2k</option><option>€2k+</option></select></div><div class="field"><label for="type">Project type</label><select id="type" name="project_type"><option>Business Website</option><option>Landing Page</option><option>E-commerce</option><option>Something else</option></select></div></div>
     <div class="field"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="What do you want your website to do? Who is it for? When do you need it?"></textarea></div>
     <button type="submit" class="btn btn-primary" style="width:100%;border-radius:12px">Send Message</button>
     <div class="error" id="formError">Please fill Name, Email and Message with a valid email.</div>
-    <div class="success" id="formSuccess">Sending… you'll get a reply within 1 business day.</div>
-    <p class="small" style="text-align:center;margin-top:10px">By sending, you agree: demo preview remains property of DimovWeb until full payment. Ownership transfers only after full payment. Payment by bank transfer / Rev&#111;lut only. No spam. Your details stay private.</p>
+    <div class="success" id="formSuccess">Thank you! Message sent — I aim to reply within 1 business day.</div>
+    <p class="small" style="text-align:center;margin-top:10px">Form is active — messages go straight to dimovwebhq@gmail.com.<br>By sending, you agree: demo preview remains property of DimovWeb until full payment. Ownership transfers only after full payment. Payment by bank transfer / Rev&#111;lut only. No spam. Your details stay private.</p>
   </form>
 </div></section>
 </main>
@@ -215,20 +215,38 @@ document.querySelectorAll('[data-plan]').forEach(btn=>{
     },50);
   });
 });
-document.getElementById('contactForm').addEventListener('submit',e=>{
+document.getElementById('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();
   const name=document.getElementById('name').value.trim();
   const email=document.getElementById('email').value.trim();
   const msg=document.getElementById('message').value.trim();
+  const budget=document.getElementById('budget').value;
+  const type=document.getElementById('type').value;
   const err=document.getElementById('formError');
   const ok=document.getElementById('formSuccess');
   const emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if(!name||!email||!msg||!emailOk){
-    e.preventDefault();
     err.style.display='block'; ok.style.display='none';
     err.textContent='Please fill Name, Email and Message with a valid email.';
     return;
   }
-  err.style.display='none'; ok.style.display='block';
+  err.style.display='none';
+  try{
+    const formData=new FormData(e.target);
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:formData});
+    const data=await res.json();
+    if(data.success){
+      ok.style.display='block';
+      ok.textContent='Thank you '+name+'! Message sent — I aim to reply within 1 business day.';
+      e.target.reset();
+    } else { throw new Error('web3forms failed'); }
+  }catch(_){
+    const subject=encodeURIComponent('New DimovWeb project inquiry - '+name);
+    const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nBudget: '+budget+'\nProject type: '+type+'\n\nMessage:\n'+msg);
+    window.location.href='mailto:dimovwebhq@gmail.com?subject='+subject+'&body='+body;
+    ok.style.display='block';
+    ok.textContent='Email service was down, so your email app opened with the message ready to send — just hit Send.';
+  }
 });
 const revealEls = document.querySelectorAll('.section .container, .card');
 revealEls.forEach(el => el.classList.add('reveal'));
