@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0A0A0A;--card:#1A1A1A;--line:#2A2A2A;--lime:#C8FF00;--lime-dark:#B8F000;--white:#FFFFFF;--muted:#B8B8B8;--muted2:#D8D8D8}
+:root{--bg:#0A0A0A;--card:#1A1A1A;--line:#2A2A2A;--lime:#A3C500;--lime-dark:#8FB200;--white:#FFFFFF;--muted:#B8B8B8;--muted2:#D8D8D8;--menu-bg:#1A1A1A}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--white);background:var(--bg);line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -42,14 +42,13 @@ header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid 
 .links a{font-size:14px;font-weight:600;color:#0A0A0A}
 .links a:hover{color:#666}
 #menuBtn{display:none;width:44px;height:44px;border:1px solid #eee;background:#fff;color:#0A0A0A;border-radius:10px;font-size:20px;cursor:pointer}
-.mobile{display:none;border-top:1px solid #eee;padding:10px 20px 16px;background:#fff}
-.mobile a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid #F1F1F1;color:#0A0A0A}
+.mobile{display:none;border-top:1px solid #2A2A2A;padding:10px 20px 16px;background:var(--menu-bg)}
+.mobile a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid #2A2A2A;color:#fff}
 .mobile.open{display:block}
 .hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative}
 .hero-img img{height:380px;width:100%;object-fit:cover;filter:brightness(.85)}
 .hero-img:after{content:"";position:absolute;inset:0;background:linear-gradient(to right, rgba(0,0,0,.55), transparent)}
 .float{position:absolute;left:16px;bottom:16px;background:#fff;color:#0A0A0A;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;z-index:2}
-.float b{color:#0A0A0A}
 .pill{display:inline-block;background:#fff;color:#0A0A0A;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .price{font-size:36px;font-weight:800;margin:6px 0 2px;color:#fff}
 .price span{color:var(--lime)}
@@ -71,22 +70,29 @@ footer a:hover{color:var(--lime)}
 .foot li{margin-bottom:8px;font-size:14px;color:#B8B8B8}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#0A0A0A;border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:40}
 .sticky a{display:flex;justify-content:center;background:var(--lime);color:#0A0A0A;padding:14px;border-radius:999px;font-weight:800}
-@media(max-width:850px){h1{font-size:34px}.grid-2,.grid-3,.foot{grid-template-columns:1fr}.links{display:none}#menuBtn{display:block}.section{padding:44px 0}.hero-img img{height:260px}.sticky{display:block}footer{padding-bottom:100px}}
+@media(max-width:850px){
+  h1{font-size:34px}.grid-2,.grid-3,.foot{grid-template-columns:1fr}.links{display:none}
+  #menuBtn{display:block;background:#1A1A1A;border-color:#2A2A2A;color:#fff}
+  .section{padding:44px 0}.hero-img img{height:260px}.sticky{display:block}footer{padding-bottom:100px}
+  header.menu-open{background:#1A1A1A;border-bottom-color:#2A2A2A}
+  header.menu-open .logo{color:#fff}
+  header.menu-open .logo b{color:#fff}
+}
 </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="container nav">
     <a href="#top" class="logo"><span class="mark">D</span> Dimov<b>Web</b></a>
     <nav class="links">
       <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
-      <a href="#contact" class="btn btn-primary" style="min-height:40px;padding:8px 8px 8px 16px">Start a Project <span style="background:#0A0A0A;color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">↗</span></a>
+      <a href="#contact" class="btn btn-primary" style="min-height:40px;padding:8px 8px 8px 16px">Start a Project <span style="background:#141414;color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px">↗</span></a>
     </nav>
     <button id="menuBtn">☰</button>
   </div>
   <div class="mobile" id="mobileMenu">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#contact" style="color:#0A0A0A;font-weight:800">Start a Project →</a>
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#contact" style="color:var(--lime);font-weight:800">Start a Project →</a>
   </div>
 </header>
 
@@ -98,7 +104,7 @@ footer a:hover{color:var(--lime)}
     <h1 style="margin-top:16px">Websites that turn visitors into customers.</h1>
     <p class="lead">I'm Dimov. I design and build fast, clean websites for small businesses and creators. Fixed price, no hidden fees, you own everything.</p>
     <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
-      <a href="#work" class="btn btn-primary">See My Work <span style="background:#0A0A0A;color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center">↗</span></a>
+      <a href="#work" class="btn btn-primary">See My Work <span style="background:#141414;color:var(--lime);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center">↗</span></a>
       <a href="#contact" class="btn btn-ghost">Get a Free Quote <span style="background:#eee;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center">↗</span></a>
     </div>
     <p class="small" style="margin-top:18px"><b style="color:#fff">Launch pricing for first 3 clients • Fixed price upfront • You own everything</b></p>
@@ -135,7 +141,7 @@ footer a:hover{color:var(--lime)}
     <div class="card popular"><span class="tag">MOST POPULAR</span><h3>Medium</h3><div><span class="old">Normal €540</span></div><div class="price"><span>€350</span></div><p class="small">Launch price • 10-14 days</p><ul class="list"><li>5 pages total</li><li>Maps link</li><li>3 social media links</li><li>Logo + brand name on every page</li><li>WhatsApp link</li><li>Up to 4 changes</li><li>HTML, CSS &amp; JS</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Medium|€500–€1k|Business Website|I'm interested in Medium (€350 launch price).">Start with Medium →</a></div>
     <div class="card"><h3>Premium</h3><div><span class="old">Normal €890</span></div><div class="price"><span>€650</span></div><p class="small">Launch price • 14-21 days</p><ul class="list"><li>6 pages total</li><li>Maps link</li><li>Up to 5 social media links</li><li>Logo &amp; brand name on every page</li><li>Terms of Service in footer included</li><li>WhatsApp link</li><li>Up to 5 changes</li><li>Backend: form saves + emails you + admin list</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Premium|€1k–€2k|E-commerce|I'm interested in Premium (€650 launch price).">Start with Premium →</a></div>
   </div>
-  <p class="small" style="text-align:center;margin-top:18px">What counts as a change? Text swap, photo swap, color change = 1 change. New page / new section = extra, €60/page. Domain + hosting not included. 50% to start, 50% on launch. Bank transfer / 【entity-PayPal¦canonical_name=PayPal】 / Stripe.</p>
+  <p class="small" style="text-align:center;margin-top:18px">What counts as a change? Text swap, photo swap, color change = 1 change. New page / new section = extra, €60/page. Domain + hosting not included. 50% to start, 50% on launch. Bank transfer / PayPal / Stripe.</p>
 </div></section>
 
 <!-- ABOUT -->
@@ -177,8 +183,15 @@ footer a:hover{color:var(--lime)}
 <script>
 const menuBtn=document.getElementById('menuBtn');
 const mobileMenu=document.getElementById('mobileMenu');
-menuBtn.addEventListener('click',()=>{ const open=mobileMenu.classList.toggle('open'); document.body.style.overflow=open?'hidden':''; });
-document.querySelectorAll('.mobile a').forEach(a=>a.addEventListener('click',()=>{ mobileMenu.classList.remove('open'); document.body.style.overflow=''; }));
+const header=document.getElementById('siteHeader');
+menuBtn.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  header.classList.toggle('menu-open', open);
+  document.body.style.overflow=open?'hidden':'';
+});
+document.querySelectorAll('.mobile a').forEach(a=>a.addEventListener('click',()=>{
+  mobileMenu.classList.remove('open'); header.classList.remove('menu-open'); document.body.style.overflow='';
+}));
 document.querySelectorAll('[data-plan]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const p=btn.getAttribute('data-plan').split('|');
