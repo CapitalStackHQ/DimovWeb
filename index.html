@@ -1,1 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DimovWeb — Websites that turn visitors into customers</title>
+<meta name="description" content="DimovWeb designs and builds fast, clean, conversion-focused websites for small businesses, startups and creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0F172A;--accent:#2563EB;--accent-soft:#EFF6FF;--line:#E2E8F0;--soft:#F8FAFC;--muted:#475569}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1150px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#1D4ED8}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.badge-dot{width:8px;height:8px;background:#22C55E;border-radius:50%}
+h1{font-size:48px;line-height:1.05;letter-spacing:-1px}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.5px}
+h3{font-size:19px}
+.section{padding:72px 0}
+.section-soft{background:var(--soft)}
+.lead{font-size:18px;color:var(--muted);margin-top:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(15,23,42,.04)}
+.card img{width:100%;height:220px;object-fit:cover;border-radius:14px}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.small{font-size:14px;color:var(--muted)}
+.list{list-style:none;margin-top:14px}
+.list li{padding-left:22px;position:relative;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.list li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
 
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}
+.logo-mark{width:36px;height:36px;background:var(--ink);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.logo span:last-child{color:var(--accent)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:14px;font-weight:600;color:#334155}
+.nav-links a.active, .nav-links a:hover{color:var(--accent)}
+#menuBtn{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.mobile-menu{display:none;border-top:1px solid var(--line);padding:12px 20px 18px;background:#fff}
+.mobile-menu a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid #F1F5F9}
+.mobile-menu.open{display:block}
+
+/* HERO */
+.hero{padding:56px 0 72px}
+.hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative}
+.hero-img img{height:420px;width:100%;object-fit:cover}
+.float-badge{position:absolute;left:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero-trust span{background:#F1F5F9;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero-btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+.pill{display:inline-block;background:#F1F5F9;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;margin:4px 4px 0 0}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.filter-btn{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price-card{position:relative}
+.price-card.popular{border:2px solid var(--accent)}
+.popular-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.price{font-size:38px;font-weight:800;margin:12px 0 4px}
+.faq{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
+.faq button{width:100%;text-align:left;padding:18px;background:#fff;border:0;font-weight:700;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq .answer{display:none;padding:0 18px 18px;color:var(--muted);font-size:14px}
+.faq.open .answer{display:block}
+.promise{background:var(--ink);color:#fff;border-radius:20px;padding:28px}
+.promise-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;margin-top:20px}
+.promise-grid div{background:rgba(255,255,255,.08);padding:18px;border-radius:14px}
+.promise-grid b{display:block;margin-bottom:6px}
+.promise-grid p{font-size:13px;opacity:.85}
+input,select,textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:14px;font-family:inherit;background:#fff}
+textarea{height:auto;padding:12px;min-height:130px;resize:vertical}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.field{margin-bottom:16px}
+.success{background:#ECFDF5;color:#065F46;padding:14px;border-radius:12px;font-size:14px;font-weight:600;display:none;margin-top:14px}
+.timeline{border-left:2px solid var(--line);padding-left:22px}
+.timeline div{position:relative;margin-bottom:22px}
+.timeline div:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;background:var(--accent);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+footer{border-top:1px solid var(--line);background:var(--soft);padding:48px 0 100px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:32px}
+.footer-grid h4{margin-bottom:12px}
+.footer-grid ul{list-style:none}
+.footer-grid li{margin-bottom:8px;font-size:14px;color:var(--muted)}
+.footer-grid a:hover{color:var(--accent)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:12px 16px;display:none;backdrop-filter:blur(10px)}
+.sticky-cta a{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:14px;border-radius:12px;font-weight:700}
+@media(max-width:900px){
+  h1{font-size:36px}.grid-2,.grid-3,.grid-4,.promise-grid,.footer-grid{grid-template-columns:1fr}
+  .nav-links{display:none}#menuBtn{display:block}.section{padding:48px 0}
+  .sticky-cta{display:block}footer{padding-bottom:110px}
+  .hero-img img{height:280px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo" data-nav="home"><span class="logo-mark">D</span> Dimov<span style="color:var(--accent)">Web</span></a>
+    <nav class="nav-links">
+      <a href="#home" data-nav="home" class="active">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#pricing" data-nav="pricing">Pricing</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <a href="#contact" data-nav="contact" class="btn btn-primary" style="min-height:40px;padding:8px 16px">Start Your Project</a>
+    </nav>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#portfolio" data-nav="portfolio">Portfolio</a>
+    <a href="#pricing" data-nav="pricing">Pricing</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a href="#contact" data-nav="contact" style="color:var(--accent)">Start Your Project →</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero"><div class="container grid-2">
+    <div>
+      <span class="badge"><span class="badge-dot"></span> Available for new projects • Sofia, Bulgaria • Working worldwide</span>
+      <h1 style="margin-top:18px">Websites that turn visitors into customers.</h1>
+      <p class="lead">I'm Dimov — I design and build fast, clean, conversion-focused websites for small businesses, startups and creators. No templates, no confusion, just a website you're proud to share.</p>
+      <div class="hero-btns">
+        <a href="#portfolio" data-nav="portfolio" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" data-nav="contact" class="btn btn-ghost">Get a Free Quote</a>
+      </div>
+      <div class="hero-trust"><span>Fixed price upfront</span><span>You own everything</span><span>No hidden fees</span></div>
+    </div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="DimovWeb workspace"><div class="float-badge">✓ 100% Responsive • SEO-ready • Fast</div></div>
+  </div></section>
+
+  <section class="section section-soft"><div class="container">
+    <h2>What I can build for you</h2>
+    <p class="lead" style="margin-bottom:28px">Clear packages, clear timelines, clear price. Pick what fits, or tell me what you need.</p>
+    <div class="grid-4">
+      <div class="card"><div class="icon">◈</div><h3 style="margin:14px 0 8px">Business Websites</h3><p class="small">Present your business clearly and professionally. Up to 6 pages, custom design, blog + CMS.</p><p style="font-weight:800;margin-top:14px">From €990 • 10-14 days</p><a href="#pricing" data-nav="pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See pricing →</a></div>
+      <div class="card"><div class="icon">🛒</div><h3 style="margin:14px 0 8px">Online Stores</h3><p class="small">Sell online with payments, product setup and a checkout that is easy for your customers.</p><p style="font-weight:800;margin-top:14px">From €1,900 • 14-21 days</p><a href="#pricing" data-nav="pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See pricing →</a></div>
+      <div class="card"><div class="icon">◎</div><h3 style="margin:14px 0 8px">Landing Pages</h3><p class="small">One focused page built to turn attention into enquiries or sales.</p><p style="font-weight:800;margin-top:14px">From €490 • 5-7 days</p><a href="#pricing" data-nav="pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See pricing →</a></div>
+      <div class="card"><div class="icon">⚡</div><h3 style="margin:14px 0 8px">Care & Speed</h3><p class="small">Updates, backups, security and small changes, so your site stays fast and safe.</p><p style="font-weight:800;margin-top:14px">€49/mo • Cancel anytime</p><a href="#pricing" data-nav="pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See pricing →</a></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <h2>Why choose DimovWeb?</h2>
+    <div class="grid-4" style="margin-top:24px">
+      <div class="card"><h3>Fixed pricing</h3><p class="small" style="margin-top:8px">Price agreed before we start. No surprise invoices.</p></div>
+      <div class="card"><h3>Direct communication</h3><p class="small" style="margin-top:8px">You talk to me, not a middleman. One person accountable.</p></div>
+      <div class="card"><h3>Fast & SEO-ready</h3><p class="small" style="margin-top:8px">Mobile-first, fast loading, structured for Google.</p></div>
+      <div class="card"><h3>You own everything</h3><p class="small" style="margin-top:8px">Domain, content, design and files are yours.</p></div>
+    </div>
+    <div class="promise" style="margin-top:28px"><h2 style="color:#fff">The DimovWeb Promise</h2><div class="promise-grid"><div><b>Fixed price</b><p>Agreed upfront in writing.</p></div><div><b>No hidden fees</b><p>What we agree is what you pay.</p></div><div><b>Revisions included</b><p>Structured revision rounds in every package.</p></div><div><b>Support after launch</b><p>30-day post-launch support on store/custom projects.</p></div></div></div>
+  </div></section>
+
+  <section class="section section-soft"><div class="container">
+    <h2>Featured work</h2><p class="small" style="margin:8px 0 22px">Sample projects to show style and quality. Your project will be built to the same standard.</p>
+    <div class="grid-3">
+      <div class="card"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1000" alt="Fashion e-commerce sample"><span class="pill">Sample • E-commerce</span><h3 style="margin-top:10px">NORDVA — Fashion Store</h3><p class="small">Product catalogue, filters, product pages with sizing guidance, mobile-first checkout.</p><a href="#portfolio" data-nav="portfolio" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:12px">View in Portfolio →</a></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000" alt="Restaurant sample"><span class="pill">Sample • Business</span><h3 style="margin-top:10px">Aurelia — Restaurant</h3><p class="small">Menu pages, reservation form, opening hours and location, mobile-first layout.</p><a href="#portfolio" data-nav="portfolio" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:12px">View in Portfolio →</a></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000" alt="SaaS sample"><span class="pill">Sample • SaaS</span><h3 style="margin-top:10px">Analytics Dashboard</h3><p class="small">Overview dashboard, charts, navigation built around daily workflows.</p><a href="#portfolio" data-nav="portfolio" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:12px">View in Portfolio →</a></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <h2>How it works</h2>
+    <div class="grid-4" style="margin-top:24px">
+      <div class="card"><b style="color:var(--accent)">01 • Discovery</b><h3 style="margin:10px 0">Free call</h3><p class="small">We talk about your goals, audience and timeline. You get a fixed quote.</p></div>
+      <div class="card"><b style="color:var(--accent)">02 • Design</b><h3 style="margin:10px 0">Preview</h3><p class="small">You see the design early, so changes are easy before development.</p></div>
+      <div class="card"><b style="color:var(--accent)">03 • Build</b><h3 style="margin:10px 0">Development</h3><p class="small">I build your site, test on mobile and desktop, and set up SEO basics.</p></div>
+      <div class="card"><b style="color:var(--accent)">04 • Launch</b><h3 style="margin:10px 0">Go live</h3><p class="small">We launch, you get guidance, and I stay available for support.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section section-soft"><div class="container">
+    <h2>How we'll work together</h2>
+    <div class="grid-3" style="margin-top:24px">
+      <div class="card"><h3>Clear from day one</h3><p class="small" style="margin-top:8px">You know the price, timeline, what is included, and what I need from you — before we start.</p></div>
+      <div class="card"><h3>One point of contact</h3><p class="small" style="margin-top:8px">No agency layers. You message me directly and get clear answers.</p></div>
+      <div class="card"><h3>Built to be managed</h3><p class="small" style="margin-top:8px">Your site is built so you can update pages, posts and products yourself.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container"><div class="card" style="text-align:center;padding:40px">
+    <h2>Let's build your website</h2><p class="lead">Tell me what you need. I'll reply with next steps and a fixed quote.</p>
+    <div style="margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#contact" data-nav="contact" class="btn btn-primary">Start Your Project →</a><a href="#pricing" data-nav="pricing" class="btn btn-ghost">See Pricing</a></div>
+  </div></div></section>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <section class="section"><div class="container grid-2">
+    <div><span class="badge">About DimovWeb</span><h1 style="margin-top:16px">Hi, I'm Dimov.</h1><p class="lead">Based in Sofia, Bulgaria, working with clients worldwide. I help small businesses look credible online with websites that are simple, fast and easy to manage.</p><p style="margin-top:16px;color:var(--muted)">I believe good websites are not about tricks. They are about clarity: who you are, what you offer, and what the visitor should do next. That's what I build.</p><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a href="#portfolio" data-nav="portfolio" class="btn btn-primary">See My Work</a><a href="#contact" data-nav="contact" class="btn btn-ghost">Contact Me</a></div></div>
+    <div class="hero-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="Workspace"></div>
+  </div></section>
+  <section class="section section-soft"><div class="container"><h2>What I believe</h2><div class="grid-3" style="margin-top:22px"><div class="card"><h3>Clarity over cleverness</h3><p class="small" style="margin-top:8px">If visitors are confused, they leave. Clear always wins.</p></div><div class="card"><h3>Design that helps you sell</h3><p class="small" style="margin-top:8px">Beautiful is not enough. Your site should make it easy to contact, book or buy.</p></div><div class="card"><h3>Respect for your time & budget</h3><p class="small" style="margin-top:8px">Fixed price, agreed timeline, no unnecessary meetings.</p></div></div></div></section>
+  <section class="section"><div class="container grid-2"><div><h2>Skills & tools</h2><p class="small" style="margin-top:10px">Tools I use depending on your project:</p><div style="margin-top:16px"><span class="pill">Figma</span><span class="pill">WordPress</span><span class="pill">Shopify</span><span class="pill">Webflow</span><span class="pill">React</span><span class="pill">HTML / CSS / JS</span><span class="pill">SEO Basics</span><span class="pill">Speed Optimization</span></div><h3 style="margin-top:28px">What you get when you hire me</h3><ul class="list"><li>One person accountable for your result</li><li>Design preview before full build</li><li>Mobile-first, SEO-ready build</li><li>Guidance so you can update it yourself</li></ul></div><div><h2>Journey</h2><div class="timeline" style="margin-top:18px"><div><b>Start</b><p class="small">Started building websites for local businesses and learning what makes visitors trust a site.</p></div><div><b>Focus on small businesses</b><p class="small">Focused on clear, affordable websites for businesses that need results, not agency complexity.</p></div><div><b>E-commerce & custom</b><p class="small">Added stores and custom projects with payments, training and support.</p></div><div><b>Today</b><p class="small">Working worldwide from Sofia. Same promise: fixed price, clear process, you own everything.</p></div></div></div></div></section>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="page-portfolio" class="page">
+  <section class="section"><div class="container">
+    <span class="badge">Portfolio</span><h1 style="margin-top:14px">Selected work</h1><p class="lead">Sample projects to show style and quality. Your project will be built to the same standard.</p>
+    <div class="filter-bar"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="E-commerce">E-commerce</button><button class="filter-btn" data-filter="Business">Business</button><button class="filter-btn" data-filter="SaaS">SaaS</button></div>
+    <div class="grid-2" id="projectsGrid">
+      <div class="card project" data-cat="E-commerce"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1000" alt="NORDVA"><span class="pill">Sample • E-commerce</span><h3 style="margin:12px 0 8px">NORDVA — Fashion E-commerce</h3><p class="small">A refined online store with fast product discovery, clear sizing guidance and a checkout designed to reduce hesitation.</p><ul class="list"><li>Product catalogue with filters</li><li>Product pages with sizing guidance</li><li>Mobile-first checkout flow</li><li>Search and category pages</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="margin-top:16px" data-project="NORDVA style store">I want something like this →</a></div>
+      <div class="card project" data-cat="Business"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000" alt="Aurelia"><span class="pill">Sample • Business</span><h3 style="margin:12px 0 8px">Aurelia Restaurant</h3><p class="small">A warm, mobile-first restaurant site that puts menu, atmosphere and booking within one tap.</p><ul class="list"><li>Menu pages with photos</li><li>Reservation request form</li><li>Opening hours and location</li><li>Mobile-first layout</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="margin-top:16px" data-project="Aurelia style site">I want something like this →</a></div>
+      <div class="card project" data-cat="SaaS"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1000" alt="Dashboard"><span class="pill">Sample • SaaS</span><h3 style="margin:12px 0 8px">Analytics Dashboard</h3><p class="small">A calm dashboard that turns complex data into clear decisions, without overwhelming new users.</p><ul class="list"><li>Overview dashboard</li><li>Charts and key metrics</li><li>Navigation around daily workflows</li><li>Responsive for desktop and mobile</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="margin-top:16px" data-project="Dashboard style app">I want something like this →</a></div>
+      <div class="card project" data-cat="Business"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1000" alt="Lumina"><span class="pill">Sample • Business</span><h3 style="margin:12px 0 8px">Lumina Real Estate</h3><p class="small">A property site built around search, comparison and fast enquiry.</p><ul class="list"><li>Property search and filters</li><li>Listing pages with photos</li><li>Comparison-style layouts</li><li>Short enquiry form on every listing</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="margin-top:16px" data-project="Lumina style site">I want something like this →</a></div>
+    </div>
+    <div class="card" style="text-align:center;margin-top:28px;padding:32px"><h2>Your project could be next</h2><p class="small" style="margin-top:8px">Tell me what you need and I'll send a fixed quote and timeline.</p><a href="#contact" data-nav="contact" class="btn btn-primary" style="margin-top:16px">Start Your Project →</a></div>
+  </div></section>
+</div>
+
+<!-- PRICING -->
+<div id="page-pricing" class="page">
+  <section class="section"><div class="container">
+    <span class="badge">Pricing</span><h1 style="margin-top:14px">Transparent pricing. No surprises.</h1><p class="lead">Every project includes: fixed price agreed before we start, you own domain + content + design, no monthly lock-in unless you want a Care Plan.</p>
+    <div class="grid-3" style="margin-top:36px">
+      <div class="card price-card"><h3>Landing Page</h3><div class="price">€490</div><p class="small">from • 5-7 days • One focused page</p><ul class="list"><li>1 page</li><li>Mobile responsive</li><li>Copy help</li><li>Contact form</li><li>Basic SEO</li><li>1 revision round</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="width:100%;margin-top:18px" data-plan="Landing Page|€500–€1k|Landing Page|I'm interested in the Landing Page package (from €490). Here is what I need:">Start with this plan →</a></div>
+      <div class="card price-card popular"><span class="popular-tag">MOST POPULAR</span><h3>Business Website</h3><div class="price">€990</div><p class="small">from • 10-14 days • Complete website</p><ul class="list"><li>Up to 6 pages</li><li>Custom design</li><li>Blog + CMS</li><li>Advanced SEO</li><li>【entity-Google Maps¦canonical_name=Google Maps】 & Analytics</li><li>2 revision rounds</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="width:100%;margin-top:18px" data-plan="Business Website|€1k–€2k|Business Website|I'm interested in the Business Website package (from €990). Here is what I need:">Start with this plan →</a></div>
+      <div class="card price-card"><h3>E-commerce / Custom</h3><div class="price">€1,900</div><p class="small">from • 14-21 days • Store or web app</p><ul class="list"><li>Online store / Web app</li><li>Payments</li><li>Product setup</li><li>Training video</li><li>30-day support</li><li>3 revision rounds</li></ul><a href="#contact" data-nav="contact" class="btn btn-primary" style="width:100%;margin-top:18px" data-plan="E-commerce|€2k+|E-commerce|I'm interested in the E-commerce / Custom package (from €1,900). Here is what I need:">Start with this plan →</a></div>
+    </div>
+    <div class="card" style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap"><div><h3>Care Plan — €49/mo</h3><p class="small">Updates, backups, security, small changes, priority support. Cancel anytime.</p></div><a href="#contact" data-nav="contact" class="btn btn-ghost" data-plan="Website Care|€500–€1k|Website Care|I'm interested in the Care Plan (€49/mo).">Ask about Care Plan →</a></div>
+    <h2 style="margin-top:48px">Questions</h2>
+    <div style="margin-top:20px">
+      <div class="faq"><button>How long does a project take? <span>+</span></button><div class="answer">Landing pages 5-7 days, business websites 10-14 days, e-commerce/custom 14-21 days. You get a clear schedule before we start.</div></div>
+      <div class="faq"><button>Do I need to provide content? <span>+</span></button><div class="answer">Helpful, but not required. I offer copy help and can shape your message from a short discovery call.</div></div>
+      <div class="faq"><button>What if I don't like the design? <span>+</span></button><div class="answer">Each package includes structured revision rounds. We review a design preview early, so changes happen before development goes too far.</div></div>
+      <div class="faq"><button>Do you work internationally? <span>+</span></button><div class="answer">Yes. I work worldwide from Sofia, Bulgaria, with clear communication and agreed timelines.</div></div>
+      <div class="faq"><button>What are the payment terms? <span>+</span></button><div class="answer">50% to start and 50% on launch. Secure payment via bank transfer, 【entity-PayPal¦canonical_name=PayPal】 or Stripe.</div></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <section class="section"><div class="container grid-2" style="align-items:start">
+    <div>
+      <span class="badge">Contact</span><h1 style="margin-top:14px">Tell me about your project</h1><p class="lead">Send your details and I'll reply with next steps and a fixed quote.</p>
+      <div style="margin-top:26px;display:grid;gap:18px">
+        <div><b>Email</b><p class="small">hello@dimovweb.com</p></div>
+        <div><b>Location</b><p class="small">Based in Sofia, Bulgaria — Working Worldwide</p></div>
+        <div><b>Response time</b><p class="small">I aim to reply within 1 business day</p></div>
+      </div>
+      <div class="card" style="margin-top:24px"><b>What happens next?</b><ol style="margin:12px 0 0 18px;color:var(--muted);font-size:14px;line-height:1.8"><li>You send your project details.</li><li>I aim to reply within 1 business day.</li><li>We have a free discovery call.</li><li>You receive a fixed quote and timeline.</li></ol></div>
+    </div>
+    <form id="contactForm" class="card" style="padding:24px" novalidate>
+      <div class="grid-2" style="gap:16px"><div class="field"><label for="name">Name</label><input id="name" placeholder="Your full name"></div><div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@company.com"></div></div>
+      <div class="grid-2" style="gap:16px"><div class="field"><label for="budget">Budget</label><select id="budget"><option>€500–€1k</option><option>€1k–€2k</option><option>€2k+</option></select></div><div class="field"><label for="type">Project type</label><select id="type"><option>Business Website</option><option>Landing Page</option><option>E-commerce</option><option>Website Care</option><option>Something else</option></select></div></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" placeholder="What do you want your website to do? Who is it for? When do you need it?"></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%">Send Message</button>
+      <div class="success" id="formSuccess">Thank you! Your message is ready. I'll aim to reply within 1 business day.</div>
+      <p class="small" style="text-align:center;margin-top:12px">No spam. Your details stay private.</p>
+    </form>
+  </div></section>
+</div>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div><a href="#home" data-nav="home" class="logo"><span class="logo-mark">D</span> Dimov<span style="color:var(--accent)">Web</span></a><p class="small" style="margin-top:12px;max-width:300px">Fast, clean, conversion-focused websites for businesses that want to be taken seriously online.</p></div>
+    <div><h4>Quick links</h4><ul><li><a href="#home" data-nav="home">Home</a></li><li><a href="#about" data-nav="about">About</a></li><li><a href="#portfolio" data-nav="portfolio">Portfolio</a></li><li><a href="#pricing" data-nav="pricing">Pricing</a></li><li><a href="#contact" data-nav="contact">Contact</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="#pricing" data-nav="pricing">Business Websites</a></li><li><a href="#pricing" data-nav="pricing">Online Stores</a></li><li><a href="#pricing" data-nav="pricing">Landing Pages</a></li><li><a href="#pricing" data-nav="pricing">Website Care</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>hello@dimovweb.com</li><li>Sofia, Bulgaria</li><li>Working worldwide</li><li>I aim to reply within 1 business day</li></ul><a href="#contact" data-nav="contact" style="color:var(--accent);font-weight:700;font-size:14px">Get a Free Quote →</a></div>
+  </div>
+  <div class="container" style="margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)"><span>© 2026 DimovWeb. All rights reserved.</span><span>Built with care in Sofia.</span></div>
+</footer>
+
+<div class="sticky-cta"><a href="#contact" data-nav="contact">Start Your Project →</a></div>
+
+<script>
+const pages = ['home','about','portfolio','pricing','contact'];
+function showPage(id){
+  pages.forEach(p=>{
+    const el=document.getElementById('page-'+p);
+    if(el) el.classList.toggle('active', p===id);
+  });
+  document.querySelectorAll('[data-nav]').forEach(a=>{
+    if(a.getAttribute('data-nav')===id) a.classList.add('active');
+    else if(a.closest('.nav-links')) a.classList.remove('active');
+  });
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+  window.scrollTo({top:0,behavior:'instant'});
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+}
+document.querySelectorAll('[data-nav]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('data-nav');
+    if(pages.includes(id)){ e.preventDefault(); showPage(id); }
+  });
+});
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace('#','');
+  if(pages.includes(h)) showPage(h);
+});
+const initial=location.hash.replace('#','');
+if(pages.includes(initial)) showPage(initial);
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>{
+  const open=mobileMenu.classList.toggle('open');
+  document.body.style.overflow=open?'hidden':'';
+});
+
+// Portfolio filter
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.getAttribute('data-filter');
+    document.querySelectorAll('.project').forEach(p=>{
+      p.style.display=(f==='all'||p.getAttribute('data-cat')===f)?'block':'none';
+    });
+  });
+});
+
+// FAQ
+document.querySelectorAll('.faq button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    btn.parentElement.classList.toggle('open');
+    btn.querySelector('span').textContent=btn.parentElement.classList.contains('open')?'−':'+';
+  });
+});
+
+// Pricing -> Contact prefill
+let pendingPlan=null;
+document.querySelectorAll('[data-plan]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const parts=btn.getAttribute('data-plan').split('|');
+    pendingPlan={type:parts[0],budget:parts[1],ptype:parts[2],msg:parts[3]};
+    setTimeout(()=>{
+      if(pendingPlan){
+        document.getElementById('type').value=pendingPlan.ptype;
+        document.getElementById('budget').value=pendingPlan.budget;
+        const msgEl=document.getElementById('message');
+        if(!msgEl.value) msgEl.value=pendingPlan.msg;
+        pendingPlan=null;
+      }
+    },50);
+  });
+});
+document.querySelectorAll('[data-project]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const name=btn.getAttribute('data-project');
+    setTimeout(()=>{
+      const msgEl=document.getElementById('message');
+      if(msgEl && !msgEl.value) msgEl.value='Hi Dimov, I liked the '+name+' sample and want something similar. Here is what I need:';
+    },50);
+  });
+});
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('message').value.trim();
+  if(!name||!email||!msg){ alert('Please fill Name, Email and Message.'); return; }
+  document.getElementById('formSuccess').style.display='block';
+  document.getElementById('formSuccess').textContent='Thank you '+name+'! Your message is ready. I aim to reply within 1 business day.';
+  e.target.reset();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
