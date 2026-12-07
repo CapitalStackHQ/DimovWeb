@@ -7,17 +7,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0F172A;--accent:#2563EB;--line:#E2E8F0;--soft:#F8FAFC;--muted:#475569}
+:root{--ink:#0A0A0A;--green:#16A34A;--green-dark:#15803D;--green-soft:#DCFCE7;--line:#E5E5E5;--soft:#F6F7F6;--muted:#3F3F3F}
 html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.6;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .container{max-width:1100px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-ghost{background:#fff;border:1px solid var(--line)}
-.badge{display:inline-flex;gap:8px;background:#EFF6FF;color:var(--accent);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
-.dot{width:8px;height:8px;background:#22C55E;border-radius:50%}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-ghost{background:#fff;border:1px solid var(--ink);color:var(--ink)}
+.badge{display:inline-flex;gap:8px;background:var(--green-soft);color:var(--green-dark);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.dot{width:8px;height:8px;background:var(--green);border-radius:50%}
 h1{font-size:46px;line-height:1.05;letter-spacing:-1px}
 h2{font-size:30px;line-height:1.15}
 .section{padding:64px 0}
@@ -30,37 +31,41 @@ h2{font-size:30px;line-height:1.15}
 .small{font-size:14px;color:var(--muted)}
 .list{list-style:none;margin-top:12px}
 .list li{padding-left:20px;position:relative;margin-bottom:7px;font-size:14px;color:var(--muted)}
-.list li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.list li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
 .nav{display:flex;justify-content:space-between;align-items:center;height:68px}
 .logo{font-size:21px;font-weight:800;display:flex;gap:9px;align-items:center}
 .mark{width:36px;height:36px;background:var(--ink);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.logo b{color:var(--accent)}
+.logo b{color:var(--green)}
 .links{display:flex;gap:26px;align-items:center}
-.links a{font-size:14px;font-weight:600;color:#334155}
-.links a:hover{color:var(--accent)}
+.links a{font-size:14px;font-weight:600;color:#222}
+.links a:hover{color:var(--green)}
 #menuBtn{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:20px;cursor:pointer}
 .mobile{display:none;border-top:1px solid var(--line);padding:10px 20px 16px;background:#fff}
 .mobile a{display:block;padding:12px 0;font-weight:600;border-bottom:1px solid #F1F5F9}
 .mobile.open{display:block}
-.hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative}
 .hero-img img{height:380px;width:100%;object-fit:cover}
-.pill{display:inline-block;background:#F1F5F9;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.float{position:absolute;left:16px;bottom:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700}
+.float b{color:var(--green)}
+.pill{display:inline-block;background:var(--green-soft);color:var(--green-dark);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
 .price{font-size:36px;font-weight:800;margin:6px 0 2px}
-.old{color:#94A3B8;text-decoration:line-through;font-size:16px;font-weight:600}
-.popular{border:2px solid var(--accent);position:relative}
-.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.old{color:#999;text-decoration:line-through;font-size:16px;font-weight:600}
+.popular{border:2px solid var(--green);position:relative}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
 input,select,textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:14px}
 textarea{height:auto;padding:12px;min-height:120px}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
 .field{margin-bottom:14px}
-.success{background:#ECFDF5;color:#065F46;padding:12px;border-radius:12px;font-size:14px;font-weight:600;display:none;margin-top:12px}
-footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90px}
+.success{background:var(--green-soft);color:#14532D;padding:12px;border-radius:12px;font-size:14px;font-weight:600;display:none;margin-top:12px}
+footer{background:#0A0A0A;color:#fff;padding:48px 0 90px}
+footer .small{color:#A3A3A3}
+footer a:hover{color:var(--green)}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:28px}
 .foot ul{list-style:none}
-.foot li{margin-bottom:8px;font-size:14px;color:var(--muted)}
+.foot li{margin-bottom:8px;font-size:14px;color:#A3A3A3}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:none;z-index:40}
-.sticky a{display:flex;justify-content:center;background:var(--accent);color:#fff;padding:14px;border-radius:12px;font-weight:700}
+.sticky a{display:flex;justify-content:center;background:var(--green);color:#fff;padding:14px;border-radius:12px;font-weight:700}
 @media(max-width:850px){h1{font-size:34px}.grid-2,.grid-3,.foot{grid-template-columns:1fr}.links{display:none}#menuBtn{display:block}.section{padding:44px 0}.hero-img img{height:260px}.sticky{display:block}footer{padding-bottom:100px}}
 </style>
 </head>
@@ -76,7 +81,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
     <button id="menuBtn">☰</button>
   </div>
   <div class="mobile" id="mobileMenu">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#contact" style="color:var(--accent)">Start a Project →</a>
+    <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="#contact" style="color:var(--green)">Start a Project →</a>
   </div>
 </header>
 
@@ -93,16 +98,16 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
     </div>
     <p class="small" style="margin-top:18px"><b style="color:var(--ink)">Launch pricing for first 3 clients • Fixed price upfront • You own everything</b></p>
   </div>
-  <div class="hero-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="DimovWeb workspace"></div>
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="DimovWeb workspace"><div class="float"><b>✓</b> 100% Responsive • Fast</div></div>
 </div></section>
 
 <!-- SERVICES -->
 <section class="section soft" id="services"><div class="container">
   <h2>What I build</h2>
   <div class="grid-3" style="margin-top:24px">
-    <div class="card"><h3>Basic — 3-page site</h3><p class="small" style="margin-top:8px">Perfect to start. Maps, WhatsApp, logo + 1 social link.</p><p style="font-weight:800;margin-top:14px">Launch €180 <span class="old">€290</span> • 5-7 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
-    <div class="card"><h3>Medium — 5-page site</h3><p class="small" style="margin-top:8px">For growing businesses. Logo on every page, 3 socials, JS.</p><p style="font-weight:800;margin-top:14px">Launch €350 <span class="old">€540</span> • 10-14 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
-    <div class="card"><h3>Premium — 6-page + backend</h3><p class="small" style="margin-top:8px">Full site + Terms page + backend that saves your leads.</p><p style="font-weight:800;margin-top:14px">Launch €650 <span class="old">€890</span> • 14-21 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
+    <div class="card"><h3>Basic — 3-page site</h3><p class="small" style="margin-top:8px">Perfect to start. Maps, WhatsApp, logo + 1 social link.</p><p style="font-weight:800;margin-top:14px">Launch €180 <span class="old">€290</span> • 5-7 days</p><a href="#pricing" style="color:var(--green);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
+    <div class="card"><h3>Medium — 5-page site</h3><p class="small" style="margin-top:8px">For growing businesses. Logo on every page, 3 socials, JS.</p><p style="font-weight:800;margin-top:14px">Launch €350 <span class="old">€540</span> • 10-14 days</p><a href="#pricing" style="color:var(--green);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
+    <div class="card"><h3>Premium — 6-page + backend</h3><p class="small" style="margin-top:8px">Full site + Terms page + backend that saves your leads.</p><p style="font-weight:800;margin-top:14px">Launch €650 <span class="old">€890</span> • 14-21 days</p><a href="#pricing" style="color:var(--green);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
   </div>
 </div></section>
 
@@ -125,7 +130,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
     <div class="card popular"><span class="tag">MOST POPULAR</span><h3>Medium</h3><div><span class="old">Normal €540</span></div><div class="price">€350</div><p class="small">Launch price • 10-14 days</p><ul class="list"><li>5 pages total</li><li>Maps link</li><li>3 social media links</li><li>Logo + brand name on every page</li><li>WhatsApp link</li><li>Up to 4 changes</li><li>HTML, CSS &amp; JS</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Medium|€500–€1k|Business Website|I'm interested in Medium (€350 launch price).">Start with Medium →</a></div>
     <div class="card"><h3>Premium</h3><div><span class="old">Normal €890</span></div><div class="price">€650</div><p class="small">Launch price • 14-21 days</p><ul class="list"><li>6 pages total</li><li>Maps link</li><li>Up to 5 social media links</li><li>Logo &amp; brand name on every page</li><li>Terms of Service in footer included</li><li>WhatsApp link</li><li>Up to 5 changes</li><li>Backend: form saves + emails you + admin list</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Premium|€1k–€2k|E-commerce|I'm interested in Premium (€650 launch price).">Start with Premium →</a></div>
   </div>
-  <p class="small" style="text-align:center;margin-top:18px">What counts as a change? Text swap, photo swap, color change = 1 change. New page / new section = extra, €60/page. Domain + hosting not included. 50% to start, 50% on launch. Bank transfer / 【entity-PayPal¦canonical_name=PayPal】 / Stripe.</p>
+  <p class="small" style="text-align:center;margin-top:18px">What counts as a change? Text swap, photo swap, color change = 1 change. New page / new section = extra, €60/page. Domain + hosting not included. 50% to start, 50% on launch. Bank transfer / PayPal / Stripe.</p>
 </div></section>
 
 <!-- ABOUT -->
@@ -156,11 +161,11 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
 </main>
 
 <footer><div class="container foot">
-  <div><a href="#top" class="logo"><span class="mark">D</span> Dimov<b>Web</b></a><p class="small" style="margin-top:10px;max-width:280px">Fast, clean websites for businesses that want to be taken seriously online.</p></div>
-  <div><h4>Links</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div><h4>Services</h4><ul><li><a href="#pricing">Basic €180</a></li><li><a href="#pricing">Medium €350</a></li><li><a href="#pricing">Premium €650</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li>hello@dimovweb.com</li><li>Sofia, Bulgaria</li><li>I aim to reply within 1 business day</li></ul></div>
-</div><div class="container" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)"><span>© 2026 DimovWeb. All rights reserved.</span><span>Built with care in Sofia.</span></div></footer>
+  <div><a href="#top" class="logo" style="color:#fff"><span class="mark" style="background:var(--green)">D</span> Dimov<b>Web</b></a><p class="small" style="margin-top:10px;max-width:280px">Fast, clean websites for businesses that want to be taken seriously online.</p></div>
+  <div><h4 style="color:#fff">Links</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4 style="color:#fff">Services</h4><ul><li><a href="#pricing">Basic €180</a></li><li><a href="#pricing">Medium €350</a></li><li><a href="#pricing">Premium €650</a></li></ul></div>
+  <div><h4 style="color:#fff">Contact</h4><ul><li>hello@dimovweb.com</li><li>Sofia, Bulgaria</li><li>I aim to reply within 1 business day</li></ul></div>
+</div><div class="container" style="margin-top:28px;padding-top:16px;border-top:1px solid #222;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#A3A3A3"><span>© 2026 DimovWeb. All rights reserved.</span><span>Built with care in Sofia.</span></div></footer>
 
 <div class="sticky"><a href="#contact">Start Your Project →</a></div>
 
