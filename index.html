@@ -46,9 +46,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdro
 .hero-img{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .hero-img img{height:380px;width:100%;object-fit:cover}
 .pill{display:inline-block;background:#F1F5F9;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
-.price{font-size:36px;font-weight:800;margin:10px 0 4px}
+.price{font-size:36px;font-weight:800;margin:6px 0 2px}
+.old{color:#94A3B8;text-decoration:line-through;font-size:16px;font-weight:600}
 .popular{border:2px solid var(--accent);position:relative}
-.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
 input,select,textarea{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-family:inherit;font-size:14px}
 textarea{height:auto;padding:12px;min-height:120px}
 label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
@@ -90,7 +91,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
       <a href="#work" class="btn btn-primary">See My Work →</a>
       <a href="#contact" class="btn btn-ghost">Get a Free Quote</a>
     </div>
-    <p class="small" style="margin-top:18px"><b style="color:var(--ink)">Fixed price upfront • You own everything • No hidden fees</b></p>
+    <p class="small" style="margin-top:18px"><b style="color:var(--ink)">Launch pricing for first 3 clients • Fixed price upfront • You own everything</b></p>
   </div>
   <div class="hero-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200" alt="DimovWeb workspace"></div>
 </div></section>
@@ -99,9 +100,9 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
 <section class="section soft" id="services"><div class="container">
   <h2>What I build</h2>
   <div class="grid-3" style="margin-top:24px">
-    <div class="card"><h3>Business Websites</h3><p class="small" style="margin-top:8px">Present your business clearly and professionally. Custom design, blog + CMS.</p><p style="font-weight:800;margin-top:14px">From €990 • 10-14 days</p></div>
-    <div class="card"><h3>Landing Pages</h3><p class="small" style="margin-top:8px">One focused page built to turn attention into enquiries or sales.</p><p style="font-weight:800;margin-top:14px">From €490 • 5-7 days</p></div>
-    <div class="card"><h3>Online Stores</h3><p class="small" style="margin-top:8px">Sell online with payments, product setup and an easy checkout.</p><p style="font-weight:800;margin-top:14px">From €1,900 • 14-21 days</p></div>
+    <div class="card"><h3>Basic — 3-page site</h3><p class="small" style="margin-top:8px">Perfect to start. Maps, WhatsApp, logo + 1 social link.</p><p style="font-weight:800;margin-top:14px">Launch €180 <span class="old">€290</span> • 5-7 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
+    <div class="card"><h3>Medium — 5-page site</h3><p class="small" style="margin-top:8px">For growing businesses. Logo on every page, 3 socials, JS.</p><p style="font-weight:800;margin-top:14px">Launch €350 <span class="old">€540</span> • 10-14 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
+    <div class="card"><h3>Premium — 6-page + backend</h3><p class="small" style="margin-top:8px">Full site + Terms page + backend that saves your leads.</p><p style="font-weight:800;margin-top:14px">Launch €650 <span class="old">€890</span> • 14-21 days</p><a href="#pricing" style="color:var(--accent);font-weight:700;font-size:14px;display:inline-block;margin-top:10px">See details →</a></div>
   </div>
 </div></section>
 
@@ -118,12 +119,13 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
 <!-- PRICING -->
 <section class="section soft" id="pricing"><div class="container">
   <h2>Simple Pricing</h2>
+  <p class="lead" style="font-size:16px">Launch pricing — first 3 clients. 50% to start, 50% on launch.</p>
   <div class="grid-3" style="margin-top:28px">
-    <div class="card"><h3>Landing Page</h3><div class="price">€490</div><p class="small">from • 5-7 days</p><ul class="list"><li>1 page</li><li>Mobile responsive</li><li>Contact form</li><li>Basic SEO</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Landing Page|€500–€1k|Landing Page|I'm interested in the Landing Page (from €490).">Start with this →</a></div>
-    <div class="card popular"><span class="tag">MOST POPULAR</span><h3>Business Website</h3><div class="price">€990</div><p class="small">from • 10-14 days</p><ul class="list"><li>Up to 6 pages</li><li>Custom design</li><li>Blog + CMS</li><li>Advanced SEO</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Business Website|€1k–€2k|Business Website|I'm interested in the Business Website (from €990).">Start with this →</a></div>
-    <div class="card"><h3>E-commerce / Custom</h3><div class="price">€1,900</div><p class="small">from • 14-21 days</p><ul class="list"><li>Online store / Web app</li><li>Payments</li><li>Product setup</li><li>30-day support</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="E-commerce|€2k+|E-commerce|I'm interested in E-commerce / Custom (from €1,900).">Start with this →</a></div>
+    <div class="card"><h3>Basic</h3><div><span class="old">Normal €290</span></div><div class="price">€180</div><p class="small">Launch price • 5-7 days</p><ul class="list"><li>3 pages total</li><li>Maps link</li><li>1 profile picture / logo</li><li>WhatsApp link</li><li>1 social media link</li><li>Up to 2 changes</li><li>HTML + CSS</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Basic|€500–€1k|Business Website|I'm interested in Basic (€180 launch price).">Start with Basic →</a></div>
+    <div class="card popular"><span class="tag">MOST POPULAR</span><h3>Medium</h3><div><span class="old">Normal €540</span></div><div class="price">€350</div><p class="small">Launch price • 10-14 days</p><ul class="list"><li>5 pages total</li><li>Maps link</li><li>3 social media links</li><li>Logo + brand name on every page</li><li>WhatsApp link</li><li>Up to 4 changes</li><li>HTML, CSS &amp; JS</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Medium|€500–€1k|Business Website|I'm interested in Medium (€350 launch price).">Start with Medium →</a></div>
+    <div class="card"><h3>Premium</h3><div><span class="old">Normal €890</span></div><div class="price">€650</div><p class="small">Launch price • 14-21 days</p><ul class="list"><li>6 pages total</li><li>Maps link</li><li>Up to 5 social media links</li><li>Logo &amp; brand name on every page</li><li>Terms of Service in footer included</li><li>WhatsApp link</li><li>Up to 5 changes</li><li>Backend: form saves + emails you + admin list</li></ul><a href="#contact" class="btn btn-primary" style="width:100%;margin-top:16px" data-plan="Premium|€1k–€2k|E-commerce|I'm interested in Premium (€650 launch price).">Start with Premium →</a></div>
   </div>
-  <p class="small" style="text-align:center;margin-top:18px">50% to start, 50% on launch. Bank transfer / PayPal / Stripe.</p>
+  <p class="small" style="text-align:center;margin-top:18px">What counts as a change? Text swap, photo swap, color change = 1 change. New page / new section = extra, €60/page. Domain + hosting not included. 50% to start, 50% on launch. Bank transfer / 【entity-PayPal¦canonical_name=PayPal】 / Stripe.</p>
 </div></section>
 
 <!-- ABOUT -->
@@ -156,7 +158,7 @@ footer{border-top:1px solid var(--line);background:var(--soft);padding:40px 0 90
 <footer><div class="container foot">
   <div><a href="#top" class="logo"><span class="mark">D</span> Dimov<b>Web</b></a><p class="small" style="margin-top:10px;max-width:280px">Fast, clean websites for businesses that want to be taken seriously online.</p></div>
   <div><h4>Links</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul></div>
-  <div><h4>Services</h4><ul><li><a href="#pricing">Business Websites</a></li><li><a href="#pricing">Landing Pages</a></li><li><a href="#pricing">Online Stores</a></li></ul></div>
+  <div><h4>Services</h4><ul><li><a href="#pricing">Basic €180</a></li><li><a href="#pricing">Medium €350</a></li><li><a href="#pricing">Premium €650</a></li></ul></div>
   <div><h4>Contact</h4><ul><li>hello@dimovweb.com</li><li>Sofia, Bulgaria</li><li>I aim to reply within 1 business day</li></ul></div>
 </div><div class="container" style="margin-top:28px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--muted)"><span>© 2026 DimovWeb. All rights reserved.</span><span>Built with care in Sofia.</span></div></footer>
 
@@ -167,12 +169,11 @@ const menuBtn=document.getElementById('menuBtn');
 const mobileMenu=document.getElementById('mobileMenu');
 menuBtn.addEventListener('click',()=>{ const open=mobileMenu.classList.toggle('open'); document.body.style.overflow=open?'hidden':''; });
 document.querySelectorAll('.mobile a').forEach(a=>a.addEventListener('click',()=>{ mobileMenu.classList.remove('open'); document.body.style.overflow=''; }));
-
 document.querySelectorAll('[data-plan]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const p=btn.getAttribute('data-plan').split('|');
     setTimeout(()=>{
-      document.getElementById('type').value=p[0];
+      document.getElementById('type').value=p[0].includes('Premium')?'E-commerce':'Business Website';
       document.getElementById('budget').value=p[1];
       const m=document.getElementById('message');
       if(!m.value) m.value=p[3];
